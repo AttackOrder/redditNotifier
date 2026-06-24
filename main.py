@@ -63,8 +63,11 @@ def monitor_rss():
             for entry in reversed(feed.entries): # check from oldest to newest to avoid missing any posts
                 if entry.id not in seen_posts:
                     print(f"\n[{time.strftime('%X')}] NEW POST: {entry.title}")
-                    
-                    send_telegram_alert(entry.title, entry.link) # ping telegram with the new post
+
+                    if "in stock!" in entry.title.lower(): # if the post title has "in stock!" then send the alert
+                        send_telegram_alert(entry.title, entry.link)
+                    else:
+                        print(f"\n[{time.strftime('%X')}] BAD POST: {entry.title}")
                     
                     seen_posts.add(entry.id) # prevent duplicate notifications
                     
