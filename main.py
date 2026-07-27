@@ -65,12 +65,9 @@ def monitor_rss():
                     print(f"\n[{time.strftime('%X')}] NEW POST: {entry.title}")
 
                     if "in stock!" in entry.title.lower(): # if the post title has "in stock!" then send the alert
-                        if "silver" not in entry.title.lower(): # if the post title has "silver" in the title, don't send the alert
-                            send_telegram_alert(entry.title, entry.link)
-                        else:
-                            print(f"\n[{time.strftime('%X')}] SILVER POST (NOT SENT): {entry.title}")
-                    else:
-                        print(f"\n[{time.strftime('%X')}] BAD POST: {entry.title}")
+                        if "1 oz" in entry.title.lower(): # if the post title has "1 oz"
+                            if "silver" not in entry.title.lower(): # if the post title has "silver" in the title, don't send the alert
+                                send_telegram_alert(entry.title, entry.link)
                     
                     seen_posts.add(entry.id) # prevent duplicate notifications
                     
